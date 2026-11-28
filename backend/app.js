@@ -10,7 +10,7 @@ app.use(cors())
 app.use(express.json())
 
 // Rutas de la API
-// app.use('/auth', require('./routes/authRoutes'))           // Wilmel
+ app.use('/auth', require('./routes/authRoutes'))           // Wilmel
 // app.use('/productos', require('./routes/productoRoutes'))   // Elian
 // app.use('/pedidos', require('./routes/pedidoRoutes'))       // Angel
 // app.use('/uploads', express.static(path.join(__dirname, 'uploads')))  // Elian (fotos)
