@@ -1,4 +1,4 @@
-const bcrypt = require('bcryptjs')
+﻿const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const Usuario = require('../models/Usuario')
 
@@ -69,4 +69,17 @@ const login = async (req, res) => {
   }
 }
 
-module.exports = { registro, login }
+// GET /auth/perfil (protegida con verificarToken)
+const perfil = async (req, res) => {
+  try {
+    const usuario = await Usuario.findById(req.usuario.id)
+    if (!usuario) {
+      return res.status(404).json({ mensaje: 'Usuario no encontrado' })
+    }
+    res.json({ usuario })
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
+  }
+}
+
+module.exports = { registro, login, perfil }
