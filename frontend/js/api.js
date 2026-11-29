@@ -1,12 +1,11 @@
-﻿// =====================================================
-// api.js - Archivo comun para TODO el equipo
+﻿// api.js - Archivo comun para TODO el equipo
 // Uso:
 //   const productos = await fetchAPI('/productos')
 //   await fetchAPI('/pedidos', { method: 'POST', body: { items } })
 //   await fetchAPI('/productos', { method: 'POST', body: formData })  // con foto
 // Si algo falla, lanza un Error con el mensaje del servidor:
 //   try { ... } catch (error) { mostrarError(error.message) }
-// =====================================================
+
 
 const API_URL = 'http://localhost:3000'
 
