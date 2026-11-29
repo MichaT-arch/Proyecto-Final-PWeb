@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión - Mi Tienda</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+
+  <main class="auth-container">
+    <form id="form-login" class="auth-card" novalidate>
+      <h1>Iniciar sesión</h1>
+      <p class="auth-subtitulo">Bienvenido de nuevo</p>
+
+      <div id="alerta" class="alerta oculto"></div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="tu@email.com" autocomplete="email">
+      <small class="error-campo" id="error-email"></small>
+
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" placeholder="Tu contraseña" autocomplete="current-password">
+      <small class="error-campo" id="error-password"></small>
+
+      <button type="submit" id="btn-login" class="btn btn-primario">Entrar</button>
+
+      <p class="auth-link">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
