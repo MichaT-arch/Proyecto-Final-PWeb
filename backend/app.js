@@ -10,10 +10,10 @@ app.use(cors())
 app.use(express.json())
 
 // Rutas de la API
- app.use('/auth', require('./routes/authRoutes'))           // Wilmel
-// app.use('/productos', require('./routes/productoRoutes'))   // Elian
+  app.use('/auth', require('./routes/authRoutes'))           // Wilmel
+  app.use('/productos', require('./routes/productoRoutes'))   // Elian
 // app.use('/pedidos', require('./routes/pedidoRoutes'))       // Angel
-// app.use('/uploads', express.static(path.join(__dirname, 'uploads')))  // Elian (fotos)
+ app.use('/uploads', express.static(path.join(__dirname, 'uploads')))  // Elian (fotos)
 
 // Sirve el frontend: así todo corre con un solo "npm run dev"
 app.use(express.static(path.join(__dirname, '..', 'frontend')))
