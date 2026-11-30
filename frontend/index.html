@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - Mi Tienda</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+
+  <main class="contenedor">
+    <h1>Catálogo de productos</h1>
+
+    <div class="barra-filtros">
+      <input type="search" id="buscador" placeholder="Buscar por nombre..." aria-label="Buscar por nombre">
+      <select id="filtro-categoria" aria-label="Filtrar por categoría">
+        <option value="">Todas las categorías</option>
+      </select>
+    </div>
+
+    <div id="estado" class="oculto"></div>
+    <section id="grid-productos" class="grid-productos"></section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/carritoStorage.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>
