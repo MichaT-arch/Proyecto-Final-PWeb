@@ -1,3 +1,11 @@
+const borrarArchivo = async (ruta) => {
+    try {
+        await fs.promises.unlink(ruta)
+    } catch (error) {
+        console.warn('No se pudo borrar el archivo:', error.message)
+    }
+}
+
 const fs = require('fs')
 const path = require('path')
 const Producto = require('../models/Producto')
@@ -41,7 +49,7 @@ const obtenerProducto = async (req, res) => {
         res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
     }
 }
-// DELETE /Productos/:id
+// DELETE /productos/:id
 const eliminarProductos = async (req, res) => {
     try {
         const { id } = req.params
@@ -106,4 +114,53 @@ const crearProducto = async (req, res) => {
         res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
     }
 }
-module.exports = { listarProductos, obtenerProducto, eliminarProductos, crearProducto }
+// PUT /productos/:id 
+const actualizarProducto = async (req, res) => {
+    try {
+        const { id } = req.params
+        const { nombre, descripcion, precio, categoria, stock } = req.body
+
+        const producto = await Producto.findById(id)
+
+        if (!producto) {
+            // Si subieron una foto nueva, no se va a usar: se borra
+            if (req.file) await borrarArchivo(req.file.path)
+            return res.status(404).json({ mensaje: 'Producto no encontrado' })
+        }
+
+        const imagenVieja = producto.imagen
+
+        // Solo se actualizan los campos que sí vinieron en la petición
+        const campos = { nombre, descripcion, precio, categoria, stock }
+        Object.entries(campos).forEach(([clave, valor]) => {
+            if (valor !== undefined) producto[clave] = valor
+        })
+
+        // Si hay foto nueva se reemplaza la ruta; si no, se conserva la anterior
+        if (req.file) {
+            producto.imagen = '/uploads/' + req.file.filename
+        }
+
+        await producto.save()
+
+        // Solo después de guardar con éxito se borra la foto vieja
+        if (req.file && imagenVieja) {
+            await borrarArchivo(path.join(__dirname, '..', imagenVieja))
+        }
+
+        res.json(producto)
+    } catch (error) {
+        // El guardado falló: la foto nueva quedó sin usar
+        if (req.file) await borrarArchivo(req.file.path)
+
+        if (error.name === 'CastError') {
+            return res.status(400).json({ mensaje: 'El id no es válido' })
+        }
+        if (error.name === 'ValidationError') {
+            const mensajes = Object.values(error.errors).map(e => e.message)
+            return res.status(400).json({ mensaje: mensajes.join(', ') })
+        }
+        res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
+    }
+}
+module.exports = { listarProductos, obtenerProducto, eliminarProductos, crearProducto, actualizarProducto }
