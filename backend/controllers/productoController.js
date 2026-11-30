@@ -68,4 +68,42 @@ const eliminarProductos = async (req, res) => {
     res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
     }
 }
-module.exports = { listarProductos, obtenerProducto, eliminarProductos }
+
+// POST /productos 
+const crearProducto = async (req, res) => {
+    try {
+        const { nombre, descripcion, precio, categoria, stock } = req.body
+
+        // La foto es obligatoria al crear
+        if (!req.file) {
+            return res.status(400).json({ mensaje: 'La foto del producto es obligatoria' })
+        }
+
+        const producto = await Producto.create({
+            nombre,
+            descripcion,
+            precio,
+            categoria,
+            stock,
+            imagen: '/uploads/' + req.file.filename
+        })
+
+        res.status(201).json(producto)
+    } catch (error) {
+        // Si el producto no se pudo crear, borra la foto que multer ya guardó
+        if (req.file) {
+            try {
+                await fs.promises.unlink(req.file.path)
+            } catch (errorFoto) {
+                console.warn('No se pudo borrar la foto:', errorFoto.message)
+            }
+        }
+
+        if (error.name === 'ValidationError') {
+            const mensajes = Object.values(error.errors).map(e => e.message)
+            return res.status(400).json({ mensaje: mensajes.join(', ') })
+        }
+        res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
+    }
+}
+module.exports = { listarProductos, obtenerProducto, eliminarProductos, crearProducto }
