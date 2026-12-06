@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <nav id="navbar">
+      <a href="index.html">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="mis-pedidos.html" class="activo">Mis Pedidos</a>
+      <button id="btn-logout" type="button">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <h1>Historial de Mis Pedidos</h1>
+    <div id="mensaje-pedidos" style="display: none; padding: 12px; margin-bottom: 16px;"></div>
+    <div id="lista-mis-pedidos"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/carritoStorage.js"></script>
+  <script src="js/mis-pedidos.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <nav id="navbar">
+      <a href="index.html">Catálogo</a>
+      <a href="carrito.html" class="activo">Carrito (<span id="contador-carrito">0</span>)</a>
+      <a href="mis-pedidos.html">Mis Pedidos</a>
+      <button id="btn-logout" type="button">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <h1>Mi Carrito</h1>
+
+    <div id="mensaje-alerta" style="display: none; padding: 12px; margin-bottom: 16px; border-radius: 6px;"></div>
+
+    <div id="contenedor-carrito">
+      <table id="tabla-carrito" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio Unit.</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="lista-carrito"></tbody>
+      </table>
+
+      <div id="carrito-vacio" style="display: none; text-align: center; padding: 30px;">
+        <p>Tu carrito está vacío.</p>
+        <a href="index.html">Volver al catálogo</a>
+      </div>
+
+      <div id="resumen-carrito" style="margin-top: 20px; text-align: right;">
+        <h3>Total: <span id="total-carrito">$0.00</span></h3>
+        <button id="btn-realizar-pedido" type="button">Realizar pedido</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/carritoStorage.js"></script>
+  <script src="js/carrito.js"></script>
+</body>
+</html>
