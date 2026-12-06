@@ -1,9 +1,9 @@
 ﻿
-// sesion.js - Manejo de sesion y navegacion segun el rol
-// Uso en otras paginas:
-//   requerirSesion()   -> si no hay sesion, manda al login
-//   requerirAdmin()    -> si no es admin, manda al login
-//   pintarNavbar()     -> dibuja el menu dentro de <nav id="navbar">
+
+
+
+
+
 
 
 function guardarSesion(token, usuario) {

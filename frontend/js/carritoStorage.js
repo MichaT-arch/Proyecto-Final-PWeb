@@ -6,7 +6,7 @@ const IMAGEN_VACIA =
     '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#e5e7eb"/><text x="50%" y="50%" fill="#6b7280" font-family="Arial" font-size="18" text-anchor="middle">Sin foto</text></svg>'
   )
 
-// La BD guarda "/uploads/archivo.jpg"; aqui se arma la URL completa
+
 function urlImagen(ruta) {
   if (!ruta) return IMAGEN_VACIA
   if (ruta.startsWith('http')) return ruta
@@ -29,7 +29,7 @@ function guardarCarrito(carrito) {
   localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito))
 }
 
-// Devuelve { ok: true/false, mensaje }
+
 function agregarAlCarrito(producto, cantidad = 1) {
   if (producto.stock <= 0) return { ok: false, mensaje: 'Producto agotado' }
 
@@ -58,7 +58,7 @@ function agregarAlCarrito(producto, cantidad = 1) {
   return { ok: true, mensaje: '"' + producto.nombre + '" agregado al carrito' }
 }
 
-// Mensaje flotante breve
+
 function mostrarToast(texto, tipo = 'exito') {
   let toast = document.getElementById('toast')
   if (!toast) {

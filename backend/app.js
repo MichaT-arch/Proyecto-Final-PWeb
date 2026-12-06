@@ -9,13 +9,13 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-// Rutas de la API
-  app.use('/auth', require('./routes/authRoutes'))           // Wilmel
-  app.use('/productos', require('./routes/productoRoutes'))   // Elian
-app.use('/pedidos', require('./routes/pedidoRoutes'))       // Angel
- app.use('/uploads', express.static(path.join(__dirname, 'uploads')))  // Elian (fotos)
 
-// Sirve el frontend: asÃ­ todo corre con un solo "npm run dev"
+  app.use('/auth', require('./routes/authRoutes'))
+  app.use('/productos', require('./routes/productoRoutes'))
+app.use('/pedidos', require('./routes/pedidoRoutes'))
+ app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+
+
 app.use(express.static(path.join(__dirname, '..', 'frontend')))
 
 const PORT = process.env.PORT || 3000

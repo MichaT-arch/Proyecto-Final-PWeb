@@ -38,7 +38,7 @@ function crearTarjeta(p) {
   enlace.append(img, nombre, categoria, precio)
   tarjeta.appendChild(enlace)
 
-  // El admin no compra: no ve el boton
+
   if (!esAdmin()) {
     const boton = document.createElement('button')
     boton.className = 'btn btn-primario'
@@ -79,7 +79,7 @@ async function cargarProductos() {
   }
 }
 
-// Llena el <select> con las categorias que existen en la BD
+
 async function cargarCategorias() {
   try {
     const todos = await fetchAPI('/productos')
@@ -91,11 +91,11 @@ async function cargarCategorias() {
       selectCategoria.appendChild(opcion)
     })
   } catch (error) {
-    // Si falla, cargarProductos mostrara el error
+
   }
 }
 
-// Espera 300 ms despues de la ultima tecla para no saturar el servidor
+
 let temporizador
 buscador.addEventListener('input', () => {
   clearTimeout(temporizador)

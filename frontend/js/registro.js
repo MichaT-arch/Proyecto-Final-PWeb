@@ -29,7 +29,7 @@ formRegistro.addEventListener('submit', async (e) => {
   const password = document.getElementById('password').value
   const confirmar = document.getElementById('confirmar').value
 
-  // Validaciones en el navegador
+
   let valido = true
   if (!nombre) {
     errorCampo('nombre', 'El nombre es obligatorio')
@@ -77,7 +77,7 @@ formRegistro.addEventListener('submit', async (e) => {
       window.location.href = 'login.html'
     }, 1500)
   } catch (error) {
-    // Aqui llega por ejemplo: "Ese email ya está registrado"
+
     mostrarAlerta(error.message)
     btnRegistro.disabled = false
     btnRegistro.textContent = 'Crear cuenta'

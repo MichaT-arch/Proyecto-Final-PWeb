@@ -10,7 +10,7 @@ const fs = require('fs')
 const path = require('path')
 const Producto = require('../models/Producto')
 
-// GET /productos
+
 const listarProductos = async (req, res) => {
     try {
         const { buscar, categoria } = req.query
@@ -29,7 +29,7 @@ const listarProductos = async (req, res) => {
         res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
     }
 }
-// GET /productos/:id
+
 const obtenerProducto = async (req, res) => {
     try {
         const { id } = req.params
@@ -49,7 +49,7 @@ const obtenerProducto = async (req, res) => {
         res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
     }
 }
-// DELETE /productos/:id
+
 const eliminarProductos = async (req, res) => {
     try {
         const { id } = req.params
@@ -63,7 +63,7 @@ const eliminarProductos = async (req, res) => {
                 const rutaFoto = path.join(__dirname, '..', producto.imagen)
                 await fs.promises.unlink(rutaFoto)
             } catch (errorFoto) {
-                // Si el archivo ya no existe, no pasa nada: el producto ya se borró
+
                 console.warn('No se pudo borrar la foto:', errorFoto.message)
             }
         }
@@ -77,12 +77,12 @@ const eliminarProductos = async (req, res) => {
     }
 }
 
-// POST /productos 
+
 const crearProducto = async (req, res) => {
     try {
         const { nombre, descripcion, precio, categoria, stock } = req.body
 
-        // La foto es obligatoria al crear
+
         if (!req.file) {
             return res.status(400).json({ mensaje: 'La foto del producto es obligatoria' })
         }
@@ -98,7 +98,7 @@ const crearProducto = async (req, res) => {
 
         res.status(201).json(producto)
     } catch (error) {
-        // Si el producto no se pudo crear, borra la foto que multer ya guardó
+
         if (req.file) {
             try {
                 await fs.promises.unlink(req.file.path)
@@ -114,7 +114,7 @@ const crearProducto = async (req, res) => {
         res.status(500).json({ mensaje: 'Error en el servidor', error: error.message })
     }
 }
-// PUT /productos/:id 
+
 const actualizarProducto = async (req, res) => {
     try {
         const { id } = req.params
@@ -123,34 +123,34 @@ const actualizarProducto = async (req, res) => {
         const producto = await Producto.findById(id)
 
         if (!producto) {
-            // Si subieron una foto nueva, no se va a usar: se borra
+
             if (req.file) await borrarArchivo(req.file.path)
             return res.status(404).json({ mensaje: 'Producto no encontrado' })
         }
 
         const imagenVieja = producto.imagen
 
-        // Solo se actualizan los campos que sí vinieron en la petición
+
         const campos = { nombre, descripcion, precio, categoria, stock }
         Object.entries(campos).forEach(([clave, valor]) => {
             if (valor !== undefined) producto[clave] = valor
         })
 
-        // Si hay foto nueva se reemplaza la ruta; si no, se conserva la anterior
+
         if (req.file) {
             producto.imagen = '/uploads/' + req.file.filename
         }
 
         await producto.save()
 
-        // Solo después de guardar con éxito se borra la foto vieja
+
         if (req.file && imagenVieja) {
             await borrarArchivo(path.join(__dirname, '..', imagenVieja))
         }
 
         res.json(producto)
     } catch (error) {
-        // El guardado falló: la foto nueva quedó sin usar
+
         if (req.file) await borrarArchivo(req.file.path)
 
         if (error.name === 'CastError') {

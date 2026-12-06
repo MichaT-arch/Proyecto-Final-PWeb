@@ -4,7 +4,7 @@ const Usuario = require('../models/Usuario')
 
 const emailValido = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
-// POST /auth/registro
+
 const registro = async (req, res) => {
   try {
     const { nombre, email, password } = req.body
@@ -26,7 +26,7 @@ const registro = async (req, res) => {
 
     const hash = await bcrypt.hash(password, 10)
 
-    // El rol SIEMPRE es cliente, aunque alguien intente mandar "admin"
+
     const usuario = await Usuario.create({ nombre, email, password: hash, rol: 'cliente' })
 
     res.status(201).json({ mensaje: 'Usuario registrado correctamente', usuario })
@@ -38,7 +38,7 @@ const registro = async (req, res) => {
   }
 }
 
-// POST /auth/login
+
 const login = async (req, res) => {
   try {
     const { email, password } = req.body
@@ -69,7 +69,7 @@ const login = async (req, res) => {
   }
 }
 
-// GET /auth/perfil (protegida con verificarToken)
+
 const perfil = async (req, res) => {
   try {
     const usuario = await Usuario.findById(req.usuario.id)

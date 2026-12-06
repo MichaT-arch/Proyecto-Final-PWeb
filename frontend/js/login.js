@@ -27,7 +27,7 @@ formLogin.addEventListener('submit', async (e) => {
   const email = document.getElementById('email').value.trim()
   const password = document.getElementById('password').value
 
-  // Validaciones en el navegador
+
   let valido = true
   if (!email) {
     errorCampo('email', 'El email es obligatorio')
@@ -54,7 +54,7 @@ formLogin.addEventListener('submit', async (e) => {
     guardarSesion(datos.token, datos.usuario)
     mostrarAlerta('¡Bienvenido, ' + datos.usuario.nombre + '!', 'exito')
 
-    // El admin va al panel, el cliente al catalogo
+
     setTimeout(() => {
       window.location.href = datos.usuario.rol === 'admin' ? 'admin.html' : 'index.html'
     }, 1000)

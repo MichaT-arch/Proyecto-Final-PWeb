@@ -28,7 +28,7 @@ const usuarioSchema = new mongoose.Schema({
   }
 })
 
-// Nunca devolver el password cuando se envía un usuario como respuesta
+
 usuarioSchema.set('toJSON', {
   transform: (doc, ret) => {
     delete ret.password
