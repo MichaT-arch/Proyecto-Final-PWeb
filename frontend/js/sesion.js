@@ -1,11 +1,4 @@
 ﻿
-
-
-
-
-
-
-
 function guardarSesion(token, usuario) {
   localStorage.setItem('token', token)
   localStorage.setItem('rol', usuario.rol)

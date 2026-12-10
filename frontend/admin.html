@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración - Mi Tienda</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container admin-main">
+    <div class="admin-top-bar">
+      <div>
+        <h1>Panel de Administración</h1>
+        <p class="admin-subtitulo">Gestiona el inventario, precios y despacho de pedidos</p>
+      </div>
+      <div class="admin-top-acciones">
+        <button type="button" id="btn-refrescar" class="btn btn-secundario">↻ Actualizar datos</button>
+        <button type="button" id="btn-toggle-form" class="btn btn-primario">+ Nuevo producto</button>
+      </div>
+    </div>
+
+    <div id="mensaje-admin" class="mensaje" role="alert" hidden></div>
+
+    <!-- Tarjetas de KPIs -->
+    <section class="kpi-grid" aria-label="Resumen de tienda">
+      <article class="kpi-card">
+        <span class="kpi-label">Productos activos</span>
+        <strong class="kpi-valor" id="kpi-productos">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Stock bajo (≤ 5)</span>
+        <strong class="kpi-valor kpi-alerta" id="kpi-bajo-stock">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Pedidos pendientes</span>
+        <strong class="kpi-valor kpi-pendiente" id="kpi-pendientes">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Ingresos totales</span>
+        <strong class="kpi-valor kpi-ingresos" id="kpi-ingresos">$0.00</strong>
+      </article>
+    </section>
+
+    <!-- Formulario crear / editar producto -->
+    <section id="seccion-form-producto" class="admin-seccion" hidden>
+      <div class="seccion-header">
+        <h2 id="titulo-form-producto">Crear producto</h2>
+        <button type="button" id="btn-cancelar-edicion" class="btn btn-secundario">
+          Cerrar formulario
+        </button>
+      </div>
+
+      <form id="form-producto" enctype="multipart/form-data">
+        <input type="hidden" id="producto-id" />
+
+        <div class="campo">
+          <label for="nombre">Nombre del producto</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Auriculares Bluetooth" required />
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <input type="text" id="categoria" name="categoria" list="lista-categorias" placeholder="Ej. Electronica" required />
+          <datalist id="lista-categorias"></datalist>
+        </div>
+
+        <div class="campo">
+          <label for="precio">Precio ($)</label>
+          <input type="number" id="precio" name="precio" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+
+        <div class="campo">
+          <label for="stock">Stock (unidades)</label>
+          <input type="number" id="stock" name="stock" step="1" min="0" placeholder="0" required />
+        </div>
+
+        <div class="campo campo-full">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="3" placeholder="Detalles técnicos, material, garantía..." required></textarea>
+        </div>
+
+        <div class="campo campo-full">
+          <label for="imagen">Imagen del producto</label>
+          <div class="preview-wrapper">
+            <img id="preview-imagen" class="preview-img" alt="Vista previa" hidden />
+            <div class="preview-controles">
+              <input type="file" id="imagen" name="imagen" accept="image/*" />
+              <small id="imagen-actual-texto">Formatos recomendados: JPG, PNG o WEBP.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-acciones campo-full">
+          <button type="submit" id="btn-guardar-producto" class="btn btn-primario">
+            Guardar producto
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sección Productos -->
+    <section class="admin-seccion">
+      <div class="seccion-header">
+        <h2>Inventario de Productos</h2>
+        <div class="filtros-barra">
+          <input type="search" id="filtro-buscar-producto" placeholder="Buscar producto..." />
+          <select id="filtro-categoria-producto">
+            <option value="">Todas las categorías</option>
+          </select>
+          <select id="filtro-stock-producto">
+            <option value="todos">Todo el stock</option>
+            <option value="bajo">Stock bajo (≤ 5)</option>
+            <option value="agotado">Agotados (0)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabla-responsive">
+        <table class="tabla-admin">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos-body">
+            <tr><td colspan="6">Cargando productos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sección Pedidos -->
+    <section class="admin-seccion">
+      <div class="seccion-header">
+        <h2>Gestión de Pedidos</h2>
+        <div class="filtros-barra">
+          <input type="search" id="filtro-buscar-pedido" placeholder="Buscar por ID o cliente..." />
+          <select id="filtro-estado-pedido">
+            <option value="">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="enviado">Enviado</option>
+            <option value="entregado">Entregado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabla-responsive">
+        <table class="tabla-admin">
+          <thead>
+            <tr>
+              <th>Pedido / Fecha</th>
+              <th>Cliente</th>
+              <th>Productos</th>
+              <th>Total</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-pedidos-body">
+            <tr><td colspan="5">Cargando pedidos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
