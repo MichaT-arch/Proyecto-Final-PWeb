@@ -1,32 +1,188 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo - Mi Tienda</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/catalogo.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArenqueTech — Tienda y Gestión</title>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <nav id="navbar"></nav>
+  <header id="navbar"></header>
 
   <main class="contenedor">
-    <h1>Catálogo de productos</h1>
+    <section class="catalogo-hero">
+      <span class="badge-marca">ArenqueTech · Store</span>
+      <h1>Bienvenido a ArenqueTech</h1>
+      <p>Tecnología, accesorios y productos listos para pedir con carrito persistente y gestión en tiempo real.</p>
+      <div class="hero-acciones">
+        <a href="catalogo.html" class="btn btn-primario">Ir al catálogo</a>
+        <a href="carrito.html" class="btn btn-secundario">Ver carrito</a>
+      </div>
+    </section>
 
-    <div class="barra-filtros">
-      <input type="search" id="buscador" placeholder="Buscar por nombre..." aria-label="Buscar por nombre">
-      <select id="filtro-categoria" aria-label="Filtrar por categoría">
-        <option value="">Todas las categorías</option>
-      </select>
-    </div>
+    <section class="kpi-grid">
+      <a href="catalogo.html" class="kpi-card kpi-link">
+        <span class="kpi-label">Catálogo</span>
+        <strong class="kpi-valor">Variedad</strong>
+        <span class="texto-suave">Búsqueda y filtros por categoría</span>
+      </a>
 
-    <div id="estado" class="oculto"></div>
-    <section id="grid-productos" class="grid-productos"></section>
+      <a href="carrito.html" class="kpi-card kpi-link">
+        <span class="kpi-label">Carrito</span>
+        <strong class="kpi-valor">Persistente</strong>
+        <span class="texto-suave">Cantidades editables en localStorage</span>
+      </a>
+
+      <a href="mis-pedidos.html" class="kpi-card kpi-link">
+        <span class="kpi-label">Pedidos</span>
+        <strong class="kpi-valor">Seguro</strong>
+        <span class="texto-suave">Validación de stock y total en servidor</span>
+      </a>
+
+      <a href="admin.html" class="kpi-card kpi-link">
+        <span class="kpi-label">Gestión</span>
+        <strong class="kpi-valor">Admin</strong>
+        <span class="texto-suave">Control de inventario y estados</span>
+      </a>
+    </section>
+
+    <section class="seccion-inicio">
+      <div class="seccion-inicio-header">
+        <h2>Productos destacados</h2>
+        <a href="catalogo.html" class="btn btn-secundario">Ver todo el catálogo</a>
+      </div>
+      <div id="destacados-estado" class="texto-suave">Cargando destacados...</div>
+      <div id="destacados-grid" class="grid-productos"></div>
+    </section>
+
+    <section class="seccion-inicio">
+      <div class="seccion-inicio-header">
+        <h2>Cómo comprar en ArenqueTech</h2>
+      </div>
+      <div class="pasos-grid">
+        <article class="paso-card">
+          <span class="paso-num">1</span>
+          <h3>Explora el catálogo</h3>
+          <p class="texto-suave">Busca por nombre o filtra por categoría para encontrar lo que necesitas.</p>
+        </article>
+        <article class="paso-card">
+          <span class="paso-num">2</span>
+          <h3>Ajusta tu carrito</h3>
+          <p class="texto-suave">Guarda tus artículos y modifica cantidades con validación de stock.</p>
+        </article>
+        <article class="paso-card">
+          <span class="paso-num">3</span>
+          <h3>Sigue tu pedido</h3>
+          <p class="texto-suave">Confirma tu compra y revisa su estado en tiempo real desde Mis pedidos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion-inicio admin-seccion">
+      <div class="seccion-header">
+        <h2>Sobre ArenqueTech</h2>
+      </div>
+      <p class="texto-suave">
+        Plataforma full-stack construida con Node.js, Express, MongoDB + Mongoose, JWT y frontend en HTML5, CSS3 y JavaScript puro.
+      </p>
+      <div class="stack-badges">
+        <span class="stack-badge">Node.js</span>
+        <span class="stack-badge">Express</span>
+        <span class="stack-badge">MongoDB + Mongoose</span>
+        <span class="stack-badge">JWT</span>
+        <span class="stack-badge">HTML5 · CSS3 · JS</span>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer-arenque">
+    ArenqueTech · Plataforma de catálogo, carrito y gestión de pedidos.
+  </footer>
 
   <script src="js/api.js"></script>
   <script src="js/sesion.js"></script>
   <script src="js/carritoStorage.js"></script>
-  <script src="js/catalogo.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (typeof pintarNavbar === 'function') {
+        pintarNavbar();
+      }
+
+      const grid = document.getElementById('destacados-grid');
+      const estado = document.getElementById('destacados-estado');
+      if (!grid || !estado) return;
+
+      try {
+        const productos = await fetchAPI('/productos');
+        const destacados = Array.isArray(productos) ? productos.slice(0, 4) : [];
+
+        if (destacados.length === 0) {
+          estado.textContent = 'No hay productos destacados disponibles por el momento.';
+          return;
+        }
+
+        estado.hidden = true;
+        grid.replaceChildren();
+
+        destacados.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'card-producto';
+
+          const enlace = document.createElement('a');
+          enlace.href = 'producto.html?id=' + p._id;
+          enlace.style.textDecoration = 'none';
+          enlace.style.color = 'inherit';
+
+          const img = document.createElement('img');
+          img.src = urlImagen(p.imagen);
+          img.alt = p.nombre;
+          img.loading = 'lazy';
+          img.onerror = () => { img.src = IMAGEN_VACIA; };
+
+          const body = document.createElement('div');
+          body.className = 'card-producto-body';
+
+          const titulo = document.createElement('h3');
+          titulo.textContent = p.nombre;
+
+          const precio = document.createElement('p');
+          precio.className = 'card-producto-precio';
+          precio.textContent = formatoPrecio(p.precio);
+
+          body.append(titulo, precio);
+          enlace.append(img, body);
+          card.appendChild(enlace);
+
+          if (typeof esAdmin !== 'function' || !esAdmin()) {
+            const btnWrap = document.createElement('div');
+            btnWrap.style.padding = '0 1.1rem 1.1rem';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-primario';
+            btn.style.width = '100%';
+
+            if (p.stock <= 0) {
+              btn.textContent = 'Agotado';
+              btn.disabled = true;
+            } else {
+              btn.textContent = 'Agregar al carrito';
+              btn.addEventListener('click', () => {
+                const res = agregarAlCarrito(p, 1);
+                mostrarToast(res.mensaje, res.ok ? 'exito' : 'error');
+              });
+            }
+
+            btnWrap.appendChild(btn);
+            card.appendChild(btnWrap);
+          }
+
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        estado.textContent = 'Explora todo el inventario directamente en el catálogo.';
+      }
+    });
+  </script>
 </body>
 </html>

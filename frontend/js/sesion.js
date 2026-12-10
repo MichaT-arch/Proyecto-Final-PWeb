@@ -1,5 +1,4 @@
-﻿
-function guardarSesion(token, usuario) {
+﻿function guardarSesion(token, usuario) {
   localStorage.setItem('token', token)
   localStorage.setItem('rol', usuario.rol)
   localStorage.setItem('usuario', JSON.stringify(usuario))
@@ -41,8 +40,9 @@ function pintarNavbar() {
   if (!nav) return
 
   const usuario = obtenerUsuario()
-  let enlaces = '<a href="index.html" class="nav-logo">Mi Tienda</a><div class="nav-links">'
-  enlaces += '<a href="index.html">Catálogo</a>'
+  let enlaces = '<a href="index.html" class="nav-logo">ArenqueTech</a><div class="nav-links">'
+  enlaces += '<a href="index.html">Inicio</a>'
+  enlaces += '<a href="catalogo.html">Catálogo</a>'
 
   if (esAdmin()) {
     enlaces += '<a href="admin.html">Panel admin</a>'

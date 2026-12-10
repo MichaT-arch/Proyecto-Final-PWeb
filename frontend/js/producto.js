@@ -19,7 +19,7 @@ function crear(tag, clase, texto) {
 }
 
 function pintarProducto(p) {
-  document.title = p.nombre + ' - Mi Tienda'
+  document.title = p.nombre + ' - A'
   contenedor.replaceChildren()
 
   const img = crear('img', 'detalle-foto')

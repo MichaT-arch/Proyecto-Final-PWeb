@@ -1,48 +1,50 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carrito de Compras</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito de Compras — ArenqueTech</title>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header>
-    <nav id="navbar">
-      <a href="index.html">Catálogo</a>
-      <a href="carrito.html" class="activo">Carrito (<span id="contador-carrito">0</span>)</a>
-      <a href="mis-pedidos.html">Mis Pedidos</a>
-      <button id="btn-logout" type="button">Cerrar sesión</button>
-    </nav>
-  </header>
+  <header id="navbar"></header>
 
   <main class="contenedor">
-    <h1>Mi Carrito</h1>
+    <section class="catalogo-hero">
+      <span class="badge-marca">ArenqueTech · Carrito</span>
+      <h1>Mi Carrito</h1>
+      <p>Revisa tus productos, ajusta cantidades y confirma tu pedido.</p>
+    </section>
 
-    <div id="mensaje-alerta" style="display: none; padding: 12px; margin-bottom: 16px; border-radius: 6px;"></div>
+    <div id="mensaje-alerta" class="mensaje" role="alert" hidden></div>
 
     <div id="contenedor-carrito">
-      <table id="tabla-carrito" style="width: 100%; border-collapse: collapse;">
-        <thead>
-          <tr>
-            <th>Producto</th>
-            <th>Precio Unit.</th>
-            <th>Cantidad</th>
-            <th>Subtotal</th>
-            <th>Acción</th>
-          </tr>
-        </thead>
-        <tbody id="lista-carrito"></tbody>
-      </table>
-
-      <div id="carrito-vacio" style="display: none; text-align: center; padding: 30px;">
-        <p>Tu carrito está vacío.</p>
-        <a href="index.html">Volver al catálogo</a>
+      <div class="carrito-tabla-wrap">
+        <table id="tabla-carrito" class="carrito-tabla">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio Unit.</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="lista-carrito"></tbody>
+        </table>
       </div>
 
-      <div id="resumen-carrito" style="margin-top: 20px; text-align: right;">
-        <h3>Total: <span id="total-carrito">$0.00</span></h3>
-        <button id="btn-realizar-pedido" type="button">Realizar pedido</button>
+      <div id="carrito-vacio" class="admin-seccion" style="display: none; text-align: center; padding: 36px 20px;">
+        <p class="texto-suave" style="margin-bottom: 14px;">Tu carrito está vacío.</p>
+        <a href="catalogo.html" class="btn btn-primario">Ir al catálogo</a>
+      </div>
+
+      <div id="resumen-carrito" class="carrito-resumen">
+        <h3 class="carrito-total">Total: <span id="total-carrito">$0.00</span></h3>
+        <div class="carrito-acciones">
+          <a href="catalogo.html" class="btn btn-secundario">Seguir comprando</a>
+          <button id="btn-realizar-pedido" type="button" class="btn btn-primario">Realizar pedido</button>
+        </div>
       </div>
     </div>
   </main>

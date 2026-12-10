@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo — ArenqueTech</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/catalogo.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="contenedor">
+    <section class="catalogo-hero">
+      <span class="badge-marca">ArenqueTech · Catálogo</span>
+      <h1>Explora nuestro catálogo</h1>
+      <p>Busca por nombre, filtra por categoría, revisa el detalle de cada producto y agrégale al carrito.</p>
+    </section>
+
+    <div class="barra-filtros">
+      <input
+        type="search"
+        id="buscador"
+        placeholder="Buscar por nombre..."
+        aria-label="Buscar producto por nombre"
+      />
+      <select id="filtro-categoria" aria-label="Filtrar por categoría">
+        <option value="">Todas las categorías</option>
+      </select>
+    </div>
+
+    <div id="estado" class="estado-vacio">Cargando catálogo de ArenqueTech...</div>
+    <div id="grid-productos" class="grid-productos"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/carritoStorage.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

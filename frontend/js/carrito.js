@@ -9,10 +9,17 @@ function mostrarAlerta(texto, esError = false) {
   const alerta = document.getElementById('mensaje-alerta');
   if (!alerta) return;
   alerta.textContent = texto;
+  alerta.hidden = false;
   alerta.style.display = 'block';
-  alerta.style.backgroundColor = esError ? '#fee2e2' : '#dcfce7';
-  alerta.style.color = esError ? '#991b1b' : '#166534';
-  alerta.style.border = esError ? '1px solid #f87171' : '1px solid #4ade80';
+  alerta.className = esError ? 'mensaje mensaje-error' : 'mensaje mensaje-exito';
+}
+
+function notificarCarrito(texto, esError = false) {
+  if (typeof mostrarToast === 'function') {
+    mostrarToast(texto, esError ? 'error' : 'exito');
+  } else {
+    mostrarAlerta(texto, esError);
+  }
 }
 
 function renderizarCarrito() {
@@ -34,7 +41,7 @@ function renderizarCarrito() {
   }
 
   tabla.style.display = 'table';
-  divResumen.style.display = 'block';
+  divResumen.style.display = 'flex';
   divVacio.style.display = 'none';
 
   let total = 0;
@@ -47,17 +54,26 @@ function renderizarCarrito() {
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td style="display: flex; align-items: center; gap: 10px; padding: 10px;">
-        <img src="${urlImagen(item.imagen)}" alt="${item.nombre}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
-        <span>${item.nombre}</span>
-      </td>
-      <td>${formatoPrecio(item.precio)}</td>
       <td>
-        <input type="number" min="1" ${maxAttr} value="${item.cantidad}" data-index="${index}" class="input-cantidad" style="width: 65px; padding: 4px;">
+        <div class="carrito-producto-celda">
+          <img src="${urlImagen(item.imagen)}" alt="${item.nombre}">
+          <span>${item.nombre}</span>
+        </div>
       </td>
-      <td>${formatoPrecio(subtotal)}</td>
+      <td class="texto-precio">${formatoPrecio(item.precio)}</td>
       <td>
-        <button type="button" data-index="${index}" class="btn-quitar">Quitar</button>
+        <input
+          type="number"
+          min="1"
+          ${maxAttr}
+          value="${item.cantidad}"
+          data-index="${index}"
+          class="input-cantidad carrito-cantidad-input"
+        >
+      </td>
+      <td class="texto-precio">${formatoPrecio(subtotal)}</td>
+      <td>
+        <button type="button" data-index="${index}" class="btn btn-peligro btn-quitar">Quitar</button>
       </td>
     `;
     tbody.appendChild(tr);
@@ -70,6 +86,8 @@ function renderizarCarrito() {
       const idx = Number(e.target.dataset.index);
       const actual = obtenerCarrito();
       const item = actual[idx];
+      if (!item) return;
+
       let nuevaCantidad = parseInt(e.target.value, 10);
 
       if (isNaN(nuevaCantidad) || nuevaCantidad < 1) {
@@ -78,7 +96,7 @@ function renderizarCarrito() {
 
       if (item.stock && nuevaCantidad > item.stock) {
         nuevaCantidad = item.stock;
-        mostrarToast(`Solo hay ${item.stock} unidades disponibles`, 'error');
+        notificarCarrito(`Solo hay ${item.stock} unidades disponibles`, true);
       }
 
       item.cantidad = nuevaCantidad;
@@ -96,7 +114,7 @@ function renderizarCarrito() {
       guardarCarrito(actual);
       renderizarCarrito();
       if (eliminado) {
-        mostrarToast(`"${eliminado.nombre}" eliminado del carrito`);
+        notificarCarrito(`"${eliminado.nombre}" eliminado del carrito`);
       }
     });
   });
@@ -149,6 +167,9 @@ async function realizarPedido() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof pintarNavbar === 'function') {
+    pintarNavbar();
+  }
   renderizarCarrito();
   const btnPedido = document.getElementById('btn-realizar-pedido');
   if (btnPedido) btnPedido.addEventListener('click', realizarPedido);
